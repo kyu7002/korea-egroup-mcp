@@ -72,9 +72,19 @@ korea-egroup-mcp --version
 korea-egroup-mcp operations --format json
 ```
 
-> **배포 상태 안내**: 현재 `korea-egroup-mcp` `v0.1.0`은 소스 빌드 기준 릴리스 후보(RC)이며, crates.io · Homebrew · winget · MCP Registry에는 아직 게시되지 않았습니다. GitHub 태그(`v*.*.*`) 배포 시 6개 OS/아키텍처 네이티브 바이너리와 `SHA256SUMS.txt`를 생성하는 [`.github/workflows/release.yml`](.github/workflows/release.yml)이 구성되어 있습니다.
+### 3. 패키지 및 사전 빌드 바이너리
 
-### 3. API 인증키 발급 및 환경변수 설정
+[crates.io](https://crates.io/crates/korea-egroup-mcp)에서 게시된 버전을 확인한 후 설치할 수 있습니다. Linux에서는 앞의 OpenSSL 빌드 요구 사양을 먼저 충족해야 합니다.
+
+```bash
+cargo install korea-egroup-mcp --version 0.1.0 --locked
+```
+
+Rust 컴파일러 없이 설치하려면 [GitHub Releases](https://github.com/kyu7002/korea-egroup-mcp/releases)에 게시된 운영체제·아키텍처별 압축파일을 내려받아 `SHA256SUMS.txt`로 검증한 후 실행파일을 PATH에 등록하세요. 릴리스 파일이 아직 생성되지 않았다면 소스 빌드 방법을 이용하세요.
+
+MCP Registry 식별자: `io.github.kyu7002/korea-egroup-mcp`. 실제 게시 상태는 [공식 Registry](https://registry.modelcontextprotocol.io/)와 위 패키지 페이지에서 확인할 수 있습니다. Homebrew와 winget 패키지는 제공하지 않습니다.
+
+### 4. API 인증키 발급 및 환경변수 설정
 
 API 키는 **프로세스 환경변수로만** 읽습니다. CLI 플래그나 MCP 도구 인자로 키를 받지 않으며, **디스크의 `.env` 파일을 자동으로 읽지 않습니다** ([`.env.example`](.env.example) 참고).
 

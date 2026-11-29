@@ -72,9 +72,19 @@ korea-egroup-mcp --version
 korea-egroup-mcp operations --format json
 ```
 
-> **Distribution Status**: `korea-egroup-mcp` `v0.1.0` is currently built from source (with native 6-target archive + `SHA256SUMS.txt` packaging configured in [`.github/workflows/release.yml`](.github/workflows/release.yml) for `v*.*.*` tags). It is **not** yet published on crates.io, Homebrew, winget, or the MCP Registry.
+### 3. Packages and prebuilt binaries
 
-### 3. API Keys & Environment Variables
+Once the requested version is listed on [crates.io](https://crates.io/crates/korea-egroup-mcp), install it with Cargo. Linux users must first install the OpenSSL build prerequisites listed above.
+
+```bash
+cargo install korea-egroup-mcp --version 0.1.0 --locked
+```
+
+To install without a Rust compiler, use the platform-specific archives published on [GitHub Releases](https://github.com/kyu7002/korea-egroup-mcp/releases), verify the archive against `SHA256SUMS.txt`, and place the executable on your PATH. If the release assets are not yet available, use the source-build instructions.
+
+MCP Registry identifier: `io.github.kyu7002/korea-egroup-mcp`. Check publication status in the [official Registry](https://registry.modelcontextprotocol.io/) and on the package page above. Homebrew and winget packages are not provided.
+
+### 4. API Keys & Environment Variables
 
 API keys are read **exclusively from process environment variables**. There are no CLI key flags, no MCP tool key parameters, and **no automatic `.env` file loading** (see [`.env.example`](.env.example)).
 
