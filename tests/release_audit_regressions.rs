@@ -1055,3 +1055,76 @@ fn audit_mcp_protocol_negotiation_2025_11_25_and_2026_07_28_and_strict_params() 
         assert!(status.success());
     }
 }
+
+#[test]
+fn audit_server_json_keyless_launch_metadata_and_offline_stdio_smoke() {
+    let manifest_path = Path::new(env!("CARGO_MANIFEST_DIR")).join("server.json");
+    let raw_manifest = std::fs::read_to_string(&manifest_path).expect("read server.json");
+    let manifest: Value = serde_json::from_str(&raw_manifest).expect("valid server.json");
+
+    assert_eq!(manifest["name"], "io.github.kyu7002/korea-egroup-mcp");
+    assert_eq!(manifest["version"], env!("CARGO_PKG_VERSION"));
+
+    let pkg = &manifest["packages"][0];
+    assert_eq!(pkg["registryType"], "cargo");
+    assert_eq!(pkg["identifier"], env!("CARGO_PKG_NAME"));
+    assert_eq!(pkg["version"], env!("CARGO_PKG_VERSION"));
+    assert_eq!(pkg["transport"]["type"], "stdio");
+    assert_eq!(
+        pkg["packageArguments"],
+        json!([{ "type": "positional", "value": "mcp" }])
+    );
+
+    let env_vars = pkg["environmentVariables"]
+        .as_array()
+        .expect("environmentVariables array");
+    assert_eq!(env_vars.len(), 2);
+
+    let egroup = env_vars
+        .iter()
+        .find(|v| v["name"] == "EGROUP_API_KEY")
+        .expect("EGROUP_API_KEY entry");
+    assert_eq!(egroup["isRequired"], false);
+    assert_eq!(egroup["isSecret"], true);
+    let egroup_desc = egroup["description"].as_str().expect("description string");
+    assert!(egroup_desc.contains("egroup_get_public_ym"));
+    assert!(egroup_desc.contains("egroup_query"));
+    assert!(egroup_desc.to_ascii_lowercase().contains("live"));
+
+    let dart = env_vars
+        .iter()
+        .find(|v| v["name"] == "DART_API_KEY")
+        .expect("DART_API_KEY entry");
+    assert_eq!(dart["isRequired"], false);
+    assert_eq!(dart["isSecret"], true);
+
+    // Keyless launch and offline operation-list call using packaged stdio command (`mcp`)
+    let ws = TempDir::new().expect("tempdir");
+    let mut client = RawMcpClient::spawn(ws.path(), &[]);
+    let init = client.request(
+        "initialize",
+        Some(json!({
+            "protocolVersion": "2025-11-25",
+            "capabilities": {},
+            "clientInfo": { "name": "registry-keyless-smoke", "version": "0.1.0" }
+        })),
+    );
+    assert_eq!(init["result"]["serverInfo"]["name"], "korea-egroup-mcp");
+    client.notify("notifications/initialized", None);
+
+    let tools = client.request("tools/list", Some(json!({})));
+    assert_eq!(tools["result"]["tools"].as_array().map(Vec::len), Some(5));
+
+    let ops = client.request(
+        "tools/call",
+        Some(json!({
+            "name": "egroup_list_operations",
+            "arguments": {}
+        })),
+    );
+    assert_ne!(ops["result"]["isError"], true);
+    assert_eq!(ops["result"]["structuredContent"]["count"], 16);
+
+    let (status, _, _) = client.finish();
+    assert!(status.success());
+}

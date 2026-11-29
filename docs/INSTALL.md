@@ -175,4 +175,4 @@ claude mcp list
 
 ## 공식 MCP Registry
 
-[`io.github.kyu7002/korea-egroup-mcp` 버전 `0.1.0` 등록 정보](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)에는 Cargo 패키지 이름과 stdio 실행 인자 `mcp`가 들어 있습니다. 이 항목은 서버를 찾기 위한 메타데이터입니다. 사용하는 클라이언트의 설치 기능에 따라 위의 직접 설치와 설정이 필요할 수 있습니다. 등록 정보는 공정위 키를 필수로 표시하지만 서버의 오프라인 기능에는 필요하지 않습니다.
+[`io.github.kyu7002/korea-egroup-mcp` 버전 `0.1.0` 등록 정보](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)에는 Cargo 패키지 이름과 stdio 실행 인자 `mcp`가 들어 있습니다. 이 항목은 서버를 찾기 위한 메타데이터입니다. 사용하는 클라이언트의 설치 기능에 따라 위의 직접 설치와 설정이 필요할 수 있습니다. 현재 공개된 `0.1.0` 등록 정보는 `EGROUP_API_KEY`를 필수로 표시하지만, 서버 실행과 오프라인 기능에는 키가 필요하지 않습니다. 저장소의 후보 매니페스트(`server.json`)는 다음 Registry 게시를 대비해 시작 시 `EGROUP_API_KEY`와 `DART_API_KEY`를 모두 비밀 선택 항목으로 두고, 실시간 `egroup_get_public_ym`·`egroup_query` 호출에 `EGROUP_API_KEY`가 필요하다고 기록합니다.
