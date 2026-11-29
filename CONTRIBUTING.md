@@ -2,6 +2,8 @@
 
 Thank you for your interest in contributing to `korea-egroup-mcp`. Please follow these project rules carefully before opening a pull request.
 
+For documentation changes, follow the [Korean writing guide](docs/WRITING_GUIDE.md) and check that the Korean and English instructions describe the same behavior.
+
 ## Clean-Room & Independent Implementation Policy
 
 - `korea-egroup-mcp` is an independent open-source Rust project implementing the official Korea Fair Trade Commission (KFTC) Enterprise Group Portal OpenAPI (`https://apis.data.go.kr/1130000`) and optional OpenDART (`https://opendart.fss.or.kr/api/`) specifications.

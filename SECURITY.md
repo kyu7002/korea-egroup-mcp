@@ -15,7 +15,7 @@ To report a security vulnerability privately:
 2. Include the affected version/commit, reproduction steps using **synthetic** inputs only, and potential impact.
 3. Allow reasonable time for triage, patch verification, and coordinated disclosure before public discussion.
 
-## Security Architecture & Guarantees
+## Security Architecture
 
 `korea-egroup-mcp` is designed as a read-only research tool with strict credential, network, filesystem, parser, and protocol boundaries:
 
@@ -23,7 +23,7 @@ To report a security vulnerability privately:
 - `#![forbid(unsafe_code)]` is enforced at the crate root (`src/lib.rs`, `src/main.rs`).
 - All 5 MCP tools are read-only (`readOnlyHint: true`, `destructiveHint: false`, `idempotentHint: true`) and perform no mutations on upstream APIs.
 
-### 2. Environment-Only Credential Handling & Zero-Leak Guarantees
+### 2. Environment-Only Credential Handling
 - API keys are loaded **strictly from environment variables** (`src/security.rs`):
   - KFTC OpenAPI: `EGROUP_API_KEY` (fallback: `DATA_GO_KR_API_KEY`)
   - OpenDART (optional): `DART_API_KEY` (fallback: `OPENDART_API_KEY`)
@@ -42,9 +42,9 @@ To report a security vulnerability privately:
   - `apis.data.go.kr` (port 443)
   - `opendart.fss.or.kr` (port 443)
 - URLs with embedded `username`/`password`, non-HTTPS schemes, non-allowlisted hosts, or non-443 explicit ports are rejected by `validate_endpoint_url`.
-- Scoped TLS >= 1.2 verification with `https_only(true)` and zero invalid-certificate/hostname bypasses (`src/client.rs`):
+- Scoped TLS >= 1.2 verification with `https_only(true)` and certificate and hostname verification (`src/client.rs`):
   - **KFTC (`apis.data.go.kr`)**: Preserves `rustls` (`ring` crypto provider + `rustls-platform-verifier`) with `tls_version_min(TLS_1_2)`.
-  - **OpenDART (`opendart.fss.or.kr`)**: Uses scoped platform `native-tls` (`Schannel` on Windows, `Security.framework` on macOS, system `OpenSSL` + `openssl-probe` on Linux) with `tls_version_min(TLS_1_2)` and full OS/system X.509 chain and hostname validation, required because `opendart.fss.or.kr` rejects TLS 1.3 and negotiates TLS 1.2 non-ECDHE cipher suites (e.g. `DHE-RSA-AES128-SHA256`, `AES128-GCM-SHA256`) unsupported by `rustls`.
+  - **OpenDART (`opendart.fss.or.kr`)**: Uses scoped platform `native-tls` (`Schannel` on Windows, `Security.framework` on macOS, system `OpenSSL` + `openssl-probe` on Linux) with `tls_version_min(TLS_1_2)` and full OS/system X.509 chain and hostname validation, which accommodates the TLS 1.2 non-ECDHE cipher suites previously observed at `opendart.fss.or.kr` (e.g. `DHE-RSA-AES128-SHA256`, `AES128-GCM-SHA256`) unsupported by `rustls`.
 - HTTP redirects are blocked via `reqwest::redirect::Policy::none()` plus explicit 3xx status rejection (`EgroupError::RedirectBlocked`).
 - Local loopback overrides (`EGROUP_TEST_FTC_BASE_URL`, `EGROUP_TEST_OPENDART_BASE_URL`) exist **only** when compiled with the non-default `test-loopback` feature and are absent from default release builds.
 
