@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <appnGroupSttus><unityGrupNm>합성테스트그룹</unityGrupNm><unityGrupCode>K9000001</unityGrupCode><smerNm>홍길동테스트</smerNm><repreCmpny>(주)합성알파</repreCmpny><sumCmpnyCo>5</sumCmpnyCo><invstmntLmtt>Y</invstmntLmtt><entrprsCl>상호출자제한기업집단</entrprsCl></appnGroupSttus>
+</response>

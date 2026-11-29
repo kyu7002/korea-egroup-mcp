@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<financeCompSttusList>
+  <numOfRows>2</numOfRows>
+  <pageNo>2</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>3</totalCount>
+  <financeCompSttus><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성감마</entrprsNm><jurirno>9900000000003</jurirno><bizrno>9900000003</bizrno><rprsntvNm>정가상테스트</rprsntvNm><beforeBsnsStacntDe>20231231</beforeBsnsStacntDe><stacntDudt>20241231</stacntDudt><assetsTotamt>180,000</assetsTotamt><caplAmount>8,000</caplAmount><caplTotamt>90,000</caplTotamt><debtTotamt>90,000</debtTotamt><selngAmount>205,400</selngAmount><thstrmNtpfAmount>11,220</thstrmNtpfAmount><entrprsOthbcDe>20250531</entrprsOthbcDe></financeCompSttus>
+</financeCompSttusList>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <innerQotaEqltrmCmprAssets><appnGrupSeCode>총수있는집단</appnGrupSeCode><unityGrupNm>합성테스트그룹</unityGrupNm><smerNm>홍길동테스트</smerNm><prvYearCaplAmount>1,449,820</prvYearCaplAmount><curYearCaplAmount>1,520,100</curYearCaplAmount><prvYearSmerCaplAmount>210,000</prvYearSmerCaplAmount><curYearSmerCaplAmount>215,000</curYearSmerCaplAmount><prvYearSlptCaplAmount>320,400</prvYearSlptCaplAmount><curYearSlptCaplAmount>330,500</curYearSlptCaplAmount><prvYearEntrprsCaplAmount>540,000</prvYearEntrprsCaplAmount><curYearEntrprsCaplAmount>560,000</curYearEntrprsCaplAmount><prvYearTesstkCaplAmount>18,500</prvYearTesstkCaplAmount><curYearTesstkCaplAmount>19,200</curYearTesstkCaplAmount></innerQotaEqltrmCmprAssets>
+</response>

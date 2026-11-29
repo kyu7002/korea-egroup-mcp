@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <holdingProgCompSttus><unityGrupNm>가상샘플그룹</unityGrupNm><jurirno>9900000000010</jurirno><fnncSeNm>일반지주회사</fnncSeNm><cdpnyNm>(주)합성자회사</cdpnyNm><cdpnyJurirno>9900000000011</cdpnyJurirno><cdpnyQotaRate>51.25</cdpnyQotaRate><hldcpSeNm>자회사</hldcpSeNm><parentJurirno>9900000000010</parentJurirno><bizrno>9900000010</bizrno></holdingProgCompSttus>
+</response>

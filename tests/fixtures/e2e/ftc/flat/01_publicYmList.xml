@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<publicYmList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <publicYm><jobSeCode>0001</jobSeCode><othbcYm>202505</othbcYm></publicYm>
+  <publicYm><jobSeCode>0003</jobSeCode><othbcYm>202412</othbcYm></publicYm>
+</publicYmList>

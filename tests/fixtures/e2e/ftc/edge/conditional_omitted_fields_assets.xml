@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appnGroupAssetsList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>1</totalCount>
+  <appnGroupAssets><rn>1</rn><assetsTotamt>1,234,567</assetsTotamt></appnGroupAssets>
+</appnGroupAssetsList>

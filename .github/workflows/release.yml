@@ -1,0 +1,199 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-artifacts:
+    name: Build Release (${{ matrix.target }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-latest
+            archive_ext: tar.gz
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-24.04-arm
+            archive_ext: tar.gz
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+            archive_ext: zip
+          - target: aarch64-pc-windows-msvc
+            os: windows-11-arm
+            archive_ext: zip
+          - target: aarch64-apple-darwin
+            os: macos-latest
+            archive_ext: tar.gz
+          - target: x86_64-apple-darwin
+            os: macos-15-intel
+            archive_ext: tar.gz
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+
+      - name: Install Linux OpenSSL build prerequisites
+        if: runner.os == 'Linux'
+        run: pkg-config --exists openssl || (sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates)
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ matrix.target }}
+
+      - name: Build locked release binary
+        run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify native binary & package archive with SHA-256 checksum
+        shell: python
+        env:
+          TARGET: ${{ matrix.target }}
+          ARCHIVE_EXT: ${{ matrix.archive_ext }}
+          REF_NAME: ${{ github.ref_name }}
+        run: |
+          import hashlib
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import tarfile
+          import tomllib
+          import zipfile
+
+          with open("Cargo.toml", "rb") as f:
+              cargo_meta = tomllib.load(f)
+          pkg_version = cargo_meta["package"]["version"]
+          tag_version = os.environ["REF_NAME"]
+          if tag_version.startswith("v"):
+              assert tag_version == f"v{pkg_version}", (
+                  f"Git tag {tag_version} does not match Cargo.toml version v{pkg_version}"
+              )
+              version_label = tag_version
+          else:
+              version_label = f"v{pkg_version}"
+
+          target = os.environ["TARGET"]
+          ext = os.environ["ARCHIVE_EXT"]
+          exe_name = "korea-egroup-mcp.exe" if sys.platform == "win32" else "korea-egroup-mcp"
+          bin_path = os.path.join("target", target, "release", exe_name)
+          assert os.path.isfile(bin_path), f"missing built binary: {bin_path}"
+
+          # Smoke-check the compiled native binary before packaging
+          ver_out = subprocess.run([bin_path, "--version"], capture_output=True, check=True)
+          assert f"korea-egroup-mcp {pkg_version}".encode("utf-8") in ver_out.stdout
+
+          ops_out = subprocess.run(
+              [bin_path, "operations", "--format", "json"],
+              capture_output=True,
+              check=True,
+          )
+          assert json.loads(ops_out.stdout.decode("utf-8"))["count"] == 16
+
+          stem = f"korea-egroup-mcp-{version_label}-{target}"
+          dist_dir = "dist"
+          stage_dir = os.path.join(dist_dir, stem)
+          os.makedirs(stage_dir, exist_ok=True)
+
+          bundled_files = [
+              (bin_path, exe_name),
+              ("LICENSE", "LICENSE"),
+              ("THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"),
+              ("README.md", "README.md"),
+              ("README.en.md", "README.en.md"),
+          ]
+          for src, dst_name in bundled_files:
+              dst = os.path.join(stage_dir, dst_name)
+              shutil.copy2(src, dst)
+              if dst_name == "korea-egroup-mcp":
+                  os.chmod(dst, 0o755)
+
+          archive_name = f"{stem}.{ext}"
+          archive_path = os.path.join(dist_dir, archive_name)
+          if ext == "tar.gz":
+              with tarfile.open(archive_path, "w:gz") as tf:
+                  tf.add(stage_dir, arcname=stem)
+          elif ext == "zip":
+              with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+                  for _, dst_name in bundled_files:
+                      zf.write(os.path.join(stage_dir, dst_name), arcname=f"{stem}/{dst_name}")
+          else:
+              raise ValueError(f"unsupported archive extension: {ext}")
+
+          shutil.rmtree(stage_dir)
+
+          digest = hashlib.sha256(open(archive_path, "rb").read()).hexdigest()
+          sha_file = f"{archive_path}.sha256"
+          with open(sha_file, "w", encoding="utf-8", newline="\n") as sf:
+              sf.write(f"{digest}  {archive_name}\n")
+          print(f"Packaged {archive_name} (sha256={digest})")
+
+      - name: Upload release artifact (${{ matrix.target }})
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.target }}
+          path: |
+            dist/korea-egroup-mcp-*
+          if-no-files-found: error
+
+  publish-release:
+    name: Assemble SHA256SUMS & Publish Release
+    needs: build-artifacts
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all target artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+          pattern: release-*
+          merge-multiple: true
+
+      - name: Generate unified SHA256SUMS.txt & verify digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts
+          cat *.sha256 | LC_ALL=C sort -k2 > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cat SHA256SUMS.txt
+
+      - name: Upload consolidated release bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-bundle-sha256
+          path: artifacts/*
+          if-no-files-found: error
+
+      - name: Publish GitHub Release (tag pushes only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            artifacts/*.tar.gz
+            artifacts/*.zip
+            artifacts/*.sha256
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true
+          fail_on_unmatched_files: true

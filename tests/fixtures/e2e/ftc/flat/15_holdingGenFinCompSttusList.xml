@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<holdingGenFinCompSttusList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <holdingGenFinCompSttus><unityGrupNm>가상샘플그룹</unityGrupNm><jurirno>9900000000010</jurirno><assetsTotamt>2,500,000</assetsTotamt><debtRate>42.15</debtRate><pllrRate>18.40</pllrRate><cdpnyCo>4</cdpnyCo><cdpnyLstCo>2</cdpnyLstCo><grndsonCmpnyCo>6</grndsonCmpnyCo><grndsonCmpnyLstCo>1</grndsonCmpnyLstCo><grtgrndsonCmpnyCo>1</grtgrndsonCmpnyCo><grtgrndsonCmpnyLstCo>0</grtgrndsonCmpnyLstCo><hldcpFondDe>20160701</hldcpFondDe><fnncSeCodeNm>일반지주회사</fnncSeCodeNm><bizrno>9900000010</bizrno></holdingGenFinCompSttus>
+  <holdingGenFinCompSttus><unityGrupNm>합성테스트그룹</unityGrupNm><jurirno>0012345678901</jurirno><assetsTotamt>1,100,000</assetsTotamt><debtRate>35.00</debtRate><pllrRate>12.00</pllrRate><cdpnyCo>2</cdpnyCo><cdpnyLstCo>1</cdpnyLstCo><grndsonCmpnyCo>2</grndsonCmpnyCo><grndsonCmpnyLstCo>0</grndsonCmpnyLstCo><grtgrndsonCmpnyCo>0</grtgrndsonCmpnyCo><grtgrndsonCmpnyLstCo>0</grtgrndsonCmpnyLstCo><hldcpFondDe>20190101</hldcpFondDe><fnncSeCodeNm>일반지주회사</fnncSeCodeNm><bizrno>0012345678</bizrno></holdingGenFinCompSttus>
+</holdingGenFinCompSttusList>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<appnGroupSttusList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <appnGroupSttus><unityGrupNm>합성테스트그룹</unityGrupNm><unityGrupCode>K9000001</unityGrupCode><smerNm>홍길동테스트</smerNm><repreCmpny>(주)합성알파</repreCmpny><sumCmpnyCo>5</sumCmpnyCo><invstmntLmtt>Y</invstmntLmtt><entrprsCl>상호출자제한기업집단</entrprsCl></appnGroupSttus>
+  <appnGroupSttus><unityGrupNm>가상샘플그룹</unityGrupNm><unityGrupCode>K9000002</unityGrupCode><smerNm>김가상테스트</smerNm><repreCmpny>(주)가상홀딩스</repreCmpny><sumCmpnyCo>3</sumCmpnyCo><invstmntLmtt>N</invstmntLmtt><entrprsCl>공시대상기업집단</entrprsCl></appnGroupSttus>
+</appnGroupSttusList>

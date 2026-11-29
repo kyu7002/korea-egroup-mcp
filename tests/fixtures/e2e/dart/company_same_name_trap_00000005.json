@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000005",
+  "corp_name": "(주)동명이인함정",
+  "corp_name_eng": "Same Name Trap Co., Ltd.",
+  "stock_name": "동명이인함정",
+  "stock_code": "000505",
+  "ceo_nm": "오가상테스트",
+  "corp_cls": "K",
+  "jurir_no": "9900000099999",
+  "bizr_no": "9900009999",
+  "adres": "서울특별시 가상구 합성로 5",
+  "hm_url": "",
+  "ir_url": "",
+  "phn_no": "02-0000-0009",
+  "fax_no": "02-0000-0010",
+  "induty_code": "63112",
+  "est_dt": "20140801",
+  "acc_mt": "12"
+}

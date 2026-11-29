@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <publicYm><jobSeCode>0001</jobSeCode><othbcYm>202505</othbcYm></publicYm>
+</response>

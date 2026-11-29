@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000006",
+  "corp_name": "(주)합성비상장",
+  "corp_name_eng": "Synthetic Unlisted Co., Ltd.",
+  "stock_name": "",
+  "stock_code": "",
+  "ceo_nm": "윤가상테스트",
+  "corp_cls": "E",
+  "jurir_no": "990000-0000005",
+  "bizr_no": "9900000005",
+  "adres": "서울특별시 가상구 합성로 6",
+  "hm_url": "",
+  "ir_url": "",
+  "phn_no": "02-0000-0011",
+  "fax_no": "02-0000-0012",
+  "induty_code": "70111",
+  "est_dt": "20180701",
+  "acc_mt": "12"
+}

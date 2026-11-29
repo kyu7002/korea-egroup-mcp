@@ -1,0 +1,240 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  lint:
+    name: Lint, Format, Licenses & Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Install Linux OpenSSL build prerequisites
+        if: runner.os == 'Linux'
+        run: pkg-config --exists openssl || (sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates)
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+
+      - name: Run Clippy (all features)
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+
+      - name: Run Clippy (default features)
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Check licenses, sources & RustSec advisories (cargo-deny)
+        uses: EmbarkStudios/cargo-deny-action@v2
+        with:
+          arguments: --all-features --locked check licenses sources advisories
+
+      - name: Repository hygiene & safety invariants check
+        shell: bash
+        run: |
+          set -euo pipefail
+          grep -q '#!\[forbid(unsafe_code)\]' src/lib.rs
+          grep -q '#!\[forbid(unsafe_code)\]' src/main.rs
+          if git ls-files | grep -E '^(raw/|derived/|cache/|\.cache/|\.egroup-cache/|\.korea-egroup-cache/|logs/|\.agents/|\.env($|\.(?!example$)))|\.(db|db-shm|db-wal|sqlite|sqlite3|duckdb|log|pem|key|p12|pfx)$|manifest\.jsonl$'; then
+            echo "Forbidden cache, database, log, secret, or metadata file tracked in Git"
+            exit 1
+          fi
+
+  test:
+    name: Build & Test (${{ matrix.os }}, stable)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - name: Install Linux OpenSSL build prerequisites
+        if: runner.os == 'Linux'
+        run: pkg-config --exists openssl || (sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates)
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Run Clippy (all features)
+        run: cargo clippy --locked --all-targets --all-features -- -D warnings
+
+      - name: Run Clippy (default features)
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Run unit & integration tests (default features, synthetic fixtures only)
+        run: cargo test --locked
+
+      - name: Run full test suite (all features, synthetic fixtures only)
+        run: cargo test --locked --all-features
+
+      - name: Build release binary
+        run: cargo build --release --locked
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify release binary CLI and stdio MCP protocol purity
+        shell: python
+        run: |
+          import json
+          import os
+          import subprocess
+          import sys
+
+          exe_name = "korea-egroup-mcp.exe" if sys.platform == "win32" else "korea-egroup-mcp"
+          bin_path = os.path.join("target", "release", exe_name)
+          assert os.path.isfile(bin_path), f"missing release binary: {bin_path}"
+
+          for fmt in ("json", "jsonl", "csv"):
+              out = subprocess.run(
+                  [bin_path, "operations", "--format", fmt],
+                  capture_output=True,
+                  check=True,
+              )
+              assert not out.stdout.startswith(b"\xef\xbb\xbf"), f"{fmt} output must not contain UTF-8 BOM"
+              text_out = out.stdout.decode("utf-8")
+              if fmt == "json":
+                  parsed_ops = json.loads(text_out)
+                  assert parsed_ops["count"] == 16, f"expected 16 operations, got {parsed_ops['count']}"
+
+          bom_csv = subprocess.run(
+              [bin_path, "operations", "--format", "csv", "--csv-bom"],
+              capture_output=True,
+              check=True,
+          )
+          assert bom_csv.stdout.startswith(b"\xef\xbb\xbf"), "expected UTF-8 BOM with --csv-bom"
+
+          init_req = json.dumps({
+              "jsonrpc": "2.0",
+              "id": 1,
+              "method": "initialize",
+              "params": {
+                  "protocolVersion": "2025-11-25",
+                  "capabilities": {},
+                  "clientInfo": {"name": "ci-probe", "version": "0.1.0"},
+              },
+          })
+          init_notif = json.dumps({
+              "jsonrpc": "2.0",
+              "method": "notifications/initialized",
+          })
+          list_req = json.dumps({
+              "jsonrpc": "2.0",
+              "id": 2,
+              "method": "tools/list",
+              "params": {},
+          })
+          mcp = subprocess.run(
+              [bin_path, "mcp"],
+              input=("\n".join([init_req, init_notif, list_req]) + "\n").encode("utf-8"),
+              capture_output=True,
+              check=True,
+          )
+          assert not mcp.stdout.startswith(b"\xef\xbb\xbf"), "MCP stdout must not start with UTF-8 BOM"
+          lines = [line for line in mcp.stdout.decode("utf-8").splitlines() if line.strip()]
+          assert len(lines) == 2, f"expected 2 JSON-RPC responses, got {len(lines)}: {mcp.stdout}"
+          resp_init = json.loads(lines[0])
+          resp_tools = json.loads(lines[1])
+          assert resp_init["id"] == 1 and resp_init["result"]["protocolVersion"] == "2025-11-25"
+          assert resp_init["result"]["serverInfo"]["name"] == "korea-egroup-mcp"
+          tool_names = [t["name"] for t in resp_tools["result"]["tools"]]
+          assert len(tool_names) == 5, f"expected 5 tools, got {len(tool_names)}: {tool_names}"
+          assert sorted(tool_names) == sorted([
+              "egroup_list_operations",
+              "egroup_get_public_ym",
+              "egroup_query",
+              "egroup_join_dart",
+              "egroup_lookup_opendart",
+          ]), f"unexpected tool list: {tool_names}"
+          assert all(
+              t.get("annotations", {}).get("readOnlyHint") is True
+              for t in resp_tools["result"]["tools"]
+          ), f"expected readOnlyHint=True on all tools: {resp_tools['result']['tools']}"
+
+          meta_2026 = {
+              "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+              "io.modelcontextprotocol/clientCapabilities": {},
+          }
+          discover_req = json.dumps({
+              "jsonrpc": "2.0",
+              "id": 10,
+              "method": "server/discover",
+              "params": {"_meta": meta_2026},
+          })
+          inline_list_req = json.dumps({
+              "jsonrpc": "2.0",
+              "id": 11,
+              "method": "tools/list",
+              "params": {"_meta": meta_2026},
+          })
+          mcp_2026 = subprocess.run(
+              [bin_path, "mcp"],
+              input=("\n".join([discover_req, inline_list_req]) + "\n").encode("utf-8"),
+              capture_output=True,
+              check=True,
+          )
+          assert not mcp_2026.stdout.startswith(b"\xef\xbb\xbf")
+          lines_2026 = [json.loads(l) for l in mcp_2026.stdout.decode("utf-8").splitlines() if l.strip()]
+          assert len(lines_2026) == 2
+          assert "2026-07-28" in lines_2026[0]["result"]["supportedVersions"]
+          assert lines_2026[0]["result"]["_meta"]["io.modelcontextprotocol/serverInfo"]["name"] == "korea-egroup-mcp"
+          assert len(lines_2026[1]["result"]["tools"]) == 5
+
+  msrv:
+    name: MSRV Check (${{ matrix.os }}, Rust 1.88)
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MSRV Rust 1.88
+        uses: dtolnay/rust-toolchain@1.88
+
+      - name: Install Linux OpenSSL build prerequisites
+        if: runner.os == 'Linux'
+        run: pkg-config --exists openssl || (sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates)
+
+      - name: Cache Cargo dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check build with MSRV (all features)
+        run: cargo check --locked --all-targets --all-features
+
+      - name: Check build with MSRV (default features)
+        run: cargo check --locked --all-targets

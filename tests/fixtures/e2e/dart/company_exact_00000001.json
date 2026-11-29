@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000001",
+  "corp_name": "(주)합성알파",
+  "corp_name_eng": "Synthetic Alpha Co., Ltd.",
+  "stock_name": "합성알파",
+  "stock_code": "000101",
+  "ceo_nm": "이대표테스트",
+  "corp_cls": "Y",
+  "jurir_no": "0012345678901",
+  "bizr_no": "0012345678",
+  "adres": "서울특별시 가상구 합성로 1",
+  "hm_url": "https://synthetic-alpha.example.invalid",
+  "ir_url": "https://synthetic-alpha.example.invalid/ir",
+  "phn_no": "02-0000-0001",
+  "fax_no": "02-0000-0002",
+  "induty_code": "58221",
+  "est_dt": "20010101",
+  "acc_mt": "12"
+}

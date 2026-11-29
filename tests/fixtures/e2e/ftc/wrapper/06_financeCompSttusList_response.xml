@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <financeCompSttus><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성알파</entrprsNm><jurirno>0012345678901</jurirno><bizrno>0012345678</bizrno><rprsntvNm>이대표테스트</rprsntvNm><beforeBsnsStacntDe>20231231</beforeBsnsStacntDe><stacntDudt>20241231</stacntDudt><assetsTotamt>987,654</assetsTotamt><caplAmount>50,000</caplAmount><caplTotamt>420,000</caplTotamt><debtTotamt>567,654</debtTotamt><selngAmount>1,112,233</selngAmount><thstrmNtpfAmount>-12,345</thstrmNtpfAmount><entrprsOthbcDe>20250531</entrprsOthbcDe></financeCompSttus>
+</response>

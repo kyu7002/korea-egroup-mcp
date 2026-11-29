@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <innerQotaEqltrmCmprUnity><presentnYear>2024</presentnYear><smerNm>홍길동테스트</smerNm><caplAmount>1,449,820</caplAmount><smerCaplAmount>210,000</smerCaplAmount><slptCaplAmount>320,400</slptCaplAmount><entrprsCaplAmount>540,000</entrprsCaplAmount><tesstkCaplAmount>18,500</tesstkCaplAmount></innerQotaEqltrmCmprUnity>
+</response>

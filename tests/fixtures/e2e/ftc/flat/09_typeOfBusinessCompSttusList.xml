@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<typeOfBusinessCompSttusList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <typeOfBusinessCompSttus><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성알파</entrprsNm><jurirno>0012345678901</jurirno><rprsntvNm>이대표테스트</rprsntvNm><reprsntGoodsCn>합성 클라우드 플랫폼</reprsntGoodsCn><indutyNm>소프트웨어 개발 및 공급업</indutyNm><bizrno>0012345678</bizrno></typeOfBusinessCompSttus>
+  <typeOfBusinessCompSttus><unityGrupNm>가상샘플그룹</unityGrupNm><entrprsNm>(주)가상홀딩스</entrprsNm><jurirno>9900000000010</jurirno><rprsntvNm>김가상테스트</rprsntvNm><reprsntGoodsCn>지주 및 경영자문</reprsntGoodsCn><indutyNm>지주회사</indutyNm><bizrno>9900000010</bizrno></typeOfBusinessCompSttus>
+</typeOfBusinessCompSttusList>

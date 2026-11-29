@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="EUC-KR"?>
+<tyAssetsRentDelngDtlsList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <tyAssetsRentDelngDtls><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성신규편입</entrprsNm><jurirno>9900000000008</jurirno><psitnCmpnyChangeSeCode>0001</psitnCmpnyChangeSeCode><postpneConfmDe></postpneConfmDe><postpneBeginDe></postpneBeginDe><postpneEndDe></postpneEndDe><postpneEndPrearngeDe></postpneEndPrearngeDe><postpnePrvonshTyCode></postpnePrvonshTyCode><incrprDe>20250115</incrprDe><incrprPrvonshCode>0001</incrprPrvonshCode><exclDe></exclDe><exclPrvonshCode></exclPrvonshCode><exclTrgetJobCode></exclTrgetJobCode><bizrno>9900000008</bizrno></tyAssetsRentDelngDtls>
+  <tyAssetsRentDelngDtls><unityGrupNm>가상샘플그룹</unityGrupNm><entrprsNm>(주)가상계열제외</entrprsNm><jurirno>9900000000009</jurirno><psitnCmpnyChangeSeCode>0002</psitnCmpnyChangeSeCode><postpneConfmDe></postpneConfmDe><postpneBeginDe></postpneBeginDe><postpneEndDe></postpneEndDe><postpneEndPrearngeDe></postpneEndPrearngeDe><postpnePrvonshTyCode></postpnePrvonshTyCode><incrprDe></incrprDe><incrprPrvonshCode></incrprPrvonshCode><exclDe>20250210</exclDe><exclPrvonshCode>0002</exclPrvonshCode><exclTrgetJobCode>0001</exclTrgetJobCode><bizrno>9900000009</bizrno></tyAssetsRentDelngDtls>
+</tyAssetsRentDelngDtlsList>

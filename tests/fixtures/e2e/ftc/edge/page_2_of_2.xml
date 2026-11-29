@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<affiliationCompSttusList>
+  <numOfRows>2</numOfRows>
+  <pageNo>2</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>3</totalCount>
+  <affiliationCompSttus><bizrno>9900000003</bizrno><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성감마</entrprsNm><jurirno>9900000000003</jurirno><rprsntvNm>정가상테스트</rprsntvNm><fondDe>20100301</fondDe><grinil>20150501</grinil><indutyNm>전자부품 제조업</indutyNm><indutyCode>C26211</indutyCode><ordtmEmplyCo>85</ordtmEmplyCo></affiliationCompSttus>
+</affiliationCompSttusList>

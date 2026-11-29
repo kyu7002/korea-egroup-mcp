@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>10</resultCode>
+  <resultMsg>INVALID_REQUEST_PARAMETER_ERROR</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>0</totalCount>
+</response>

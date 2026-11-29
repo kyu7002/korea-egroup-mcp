@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<response>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <totalCount>1</totalCount>
+  <executiveCompSttus><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성알파</entrprsNm><jurirno>0012345678901</jurirno><rprsntvNm>이대표테스트</rprsntvNm><exctvNm>홍길동테스트</exctvNm><ofcpsNm>대표이사</ofcpsNm><smerRelateNm>본인</smerRelateNm><bizrno>0012345678</bizrno></executiveCompSttus>
+</response>

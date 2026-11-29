@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sllInnerQotaList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <sllInnerQota><appnGrupSeCode>총수있는집단</appnGrupSeCode><unityGrupNm>합성테스트그룹</unityGrupNm><smerNm>홍길동테스트</smerNm><prvYearCaplAmount>1,449,820</prvYearCaplAmount><curYearCaplAmount>1,520,100</curYearCaplAmount><prvYearReltivCaplAmount>320,400</prvYearReltivCaplAmount><curYearReltivCaplAmount>330,500</curYearReltivCaplAmount><prvYearExctvCaplAmount>12,300</prvYearExctvCaplAmount><curYearExctvCaplAmount>13,400</curYearExctvCaplAmount><prvYearNfcrCaplAmount>5,000</prvYearNfcrCaplAmount><curYearNfcrCaplAmount>5,100</curYearNfcrCaplAmount></sllInnerQota>
+  <sllInnerQota><appnGrupSeCode>총수있는집단</appnGrupSeCode><unityGrupNm>가상샘플그룹</unityGrupNm><smerNm>김가상테스트</smerNm><prvYearCaplAmount>800,000</prvYearCaplAmount><curYearCaplAmount>850,000</curYearCaplAmount><prvYearReltivCaplAmount>150,000</prvYearReltivCaplAmount><curYearReltivCaplAmount>160,000</curYearReltivCaplAmount><prvYearExctvCaplAmount>8,000</prvYearExctvCaplAmount><curYearExctvCaplAmount>8,200</curYearExctvCaplAmount><prvYearNfcrCaplAmount>2,000</prvYearNfcrCaplAmount><curYearNfcrCaplAmount>2,100</curYearNfcrCaplAmount></sllInnerQota>
+</sllInnerQotaList>

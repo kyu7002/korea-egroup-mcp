@@ -1,0 +1,30 @@
+# Default: normalize text files to LF across Windows, Linux, and macOS
+* text=auto eol=lf
+
+# Source, configuration, and documentation files (UTF-8 / LF)
+*.rs text eol=lf
+*.toml text eol=lf
+*.lock text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+LICENSE text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.editorconfig text eol=lf
+.env.example text eol=lf
+
+# Binary and non-UTF-8 byte-exact synthetic test fixtures (never convert line endings or encodings)
+*.zip binary
+*.bin binary
+*.exe binary
+*.dll binary
+*.so binary
+*.dylib binary
+*.pdb binary
+tests/fixtures/e2e/ftc/edge/euc_kr_*.xml binary

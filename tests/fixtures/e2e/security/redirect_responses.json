@@ -1,0 +1,10 @@
+{
+  "statuses": [
+    301,
+    302,
+    307,
+    308
+  ],
+  "location": "http://127.0.0.1:{trap_port}/exfiltrate?serviceKey=leaked",
+  "expected_trap_requests": 0
+}

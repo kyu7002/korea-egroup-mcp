@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<grupRotatInvstmntList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <grupRotatInvstmnt><unityGrupNm>합성테스트그룹</unityGrupNm><rotatInvstmntLoopCo>2</rotatInvstmntLoopCo></grupRotatInvstmnt>
+  <grupRotatInvstmnt><unityGrupNm>가상샘플그룹</unityGrupNm><rotatInvstmntLoopCo>0</rotatInvstmntLoopCo></grupRotatInvstmnt>
+</grupRotatInvstmntList>

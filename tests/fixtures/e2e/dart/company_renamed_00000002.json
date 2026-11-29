@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000002",
+  "corp_name": "(주)합성베타신명",
+  "corp_name_eng": "Synthetic Beta Renamed Co., Ltd.",
+  "stock_name": "합성베타",
+  "stock_code": "000202",
+  "ceo_nm": "최가상테스트",
+  "corp_cls": "K",
+  "jurir_no": "9900000000002",
+  "bizr_no": "9900000002",
+  "adres": "서울특별시 가상구 합성로 2",
+  "hm_url": "https://synthetic-beta.example.invalid",
+  "ir_url": "https://synthetic-beta.example.invalid/ir",
+  "phn_no": "02-0000-0003",
+  "fax_no": "02-0000-0004",
+  "induty_code": "63110",
+  "est_dt": "20050601",
+  "acc_mt": "12"
+}

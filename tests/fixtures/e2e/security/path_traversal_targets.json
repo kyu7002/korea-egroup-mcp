@@ -1,0 +1,16 @@
+{
+  "disallowed_paths": [
+    "../outside",
+    "..\\outside",
+    "sub/../../escape.json",
+    "/etc/passwd",
+    "C:\\Windows\\System32\\config",
+    "C:\\outside_root"
+  ],
+  "allowed_relative_paths": [
+    "cache_run",
+    "derived/sample_cache",
+    "derived/sample_output.json",
+    "raw/ftc_page_1.xml"
+  ]
+}

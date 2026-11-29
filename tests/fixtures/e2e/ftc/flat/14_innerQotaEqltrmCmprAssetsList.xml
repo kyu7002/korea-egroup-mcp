@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<innerQotaEqltrmCmprAssetsList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <innerQotaEqltrmCmprAssets><appnGrupSeCode>총수있는집단</appnGrupSeCode><unityGrupNm>합성테스트그룹</unityGrupNm><smerNm>홍길동테스트</smerNm><prvYearCaplAmount>1,449,820</prvYearCaplAmount><curYearCaplAmount>1,520,100</curYearCaplAmount><prvYearSmerCaplAmount>210,000</prvYearSmerCaplAmount><curYearSmerCaplAmount>215,000</curYearSmerCaplAmount><prvYearSlptCaplAmount>320,400</prvYearSlptCaplAmount><curYearSlptCaplAmount>330,500</curYearSlptCaplAmount><prvYearEntrprsCaplAmount>540,000</prvYearEntrprsCaplAmount><curYearEntrprsCaplAmount>560,000</curYearEntrprsCaplAmount><prvYearTesstkCaplAmount>18,500</prvYearTesstkCaplAmount><curYearTesstkCaplAmount>19,200</curYearTesstkCaplAmount></innerQotaEqltrmCmprAssets>
+  <innerQotaEqltrmCmprAssets><appnGrupSeCode>총수있는집단</appnGrupSeCode><unityGrupNm>가상샘플그룹</unityGrupNm><smerNm>김가상테스트</smerNm><prvYearCaplAmount>800,000</prvYearCaplAmount><curYearCaplAmount>850,000</curYearCaplAmount><prvYearSmerCaplAmount>110,000</prvYearSmerCaplAmount><curYearSmerCaplAmount>115,000</curYearSmerCaplAmount><prvYearSlptCaplAmount>150,000</prvYearSlptCaplAmount><curYearSlptCaplAmount>160,000</curYearSlptCaplAmount><prvYearEntrprsCaplAmount>310,000</prvYearEntrprsCaplAmount><curYearEntrprsCaplAmount>325,000</curYearEntrprsCaplAmount><prvYearTesstkCaplAmount>10,000</prvYearTesstkCaplAmount><curYearTesstkCaplAmount>10,500</curYearTesstkCaplAmount></innerQotaEqltrmCmprAssets>
+</innerQotaEqltrmCmprAssetsList>

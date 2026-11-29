@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000004",
+  "corp_name": "(주)합성감마지점법인",
+  "corp_name_eng": "Synthetic Gamma Sub Co., Ltd.",
+  "stock_name": "",
+  "stock_code": "",
+  "ceo_nm": "정가상테스트",
+  "corp_cls": "E",
+  "jurir_no": "9900000000003",
+  "bizr_no": "9900000093",
+  "adres": "경기도 가상시 테스트로 4",
+  "hm_url": "",
+  "ir_url": "",
+  "phn_no": "031-0000-0007",
+  "fax_no": "031-0000-0008",
+  "induty_code": "26211",
+  "est_dt": "20120401",
+  "acc_mt": "12"
+}

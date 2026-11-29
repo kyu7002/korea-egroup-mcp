@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<affiliationCompSttusList>
+  <numOfRows>2</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>3</totalCount>
+  <affiliationCompSttus><bizrno>0012345678</bizrno><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성알파</entrprsNm><jurirno>0012345678901</jurirno><rprsntvNm>이대표테스트</rprsntvNm><fondDe>20010101</fondDe><grinil>20100501</grinil><indutyNm>소프트웨어 개발 및 공급업</indutyNm><indutyCode>J58221</indutyCode><ordtmEmplyCo>350</ordtmEmplyCo></affiliationCompSttus>
+  <affiliationCompSttus><bizrno>9900000002</bizrno><unityGrupNm>합성테스트그룹</unityGrupNm><entrprsNm>(주)합성베타구명</entrprsNm><jurirno>9900000000002</jurirno><rprsntvNm>최가상테스트</rprsntvNm><fondDe>20050601</fondDe><grinil>20120501</grinil><indutyNm>정보서비스업</indutyNm><indutyCode>J63110</indutyCode><ordtmEmplyCo>120</ordtmEmplyCo></affiliationCompSttus>
+</affiliationCompSttusList>

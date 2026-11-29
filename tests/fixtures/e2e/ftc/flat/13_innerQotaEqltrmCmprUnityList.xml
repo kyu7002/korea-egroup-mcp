@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<innerQotaEqltrmCmprUnityList>
+  <numOfRows>10</numOfRows>
+  <pageNo>1</pageNo>
+  <resultCode>00</resultCode>
+  <resultMsg>SUCCESS</resultMsg>
+  <totalCount>2</totalCount>
+  <innerQotaEqltrmCmprUnity><presentnYear>2024</presentnYear><smerNm>홍길동테스트</smerNm><caplAmount>1,449,820</caplAmount><smerCaplAmount>210,000</smerCaplAmount><slptCaplAmount>320,400</slptCaplAmount><entrprsCaplAmount>540,000</entrprsCaplAmount><tesstkCaplAmount>18,500</tesstkCaplAmount></innerQotaEqltrmCmprUnity>
+  <innerQotaEqltrmCmprUnity><presentnYear>2025</presentnYear><smerNm>홍길동테스트</smerNm><caplAmount>1,520,100</caplAmount><smerCaplAmount>215,000</smerCaplAmount><slptCaplAmount>330,500</slptCaplAmount><entrprsCaplAmount>560,000</entrprsCaplAmount><tesstkCaplAmount>19,200</tesstkCaplAmount></innerQotaEqltrmCmprUnity>
+</innerQotaEqltrmCmprUnityList>

@@ -1,0 +1,21 @@
+{
+  "status": "000",
+  "message": "정상",
+  "corp_code": "00000003",
+  "corp_name": "(주)합성감마",
+  "corp_name_eng": "Synthetic Gamma Co., Ltd.",
+  "stock_name": "합성감마",
+  "stock_code": "000303",
+  "ceo_nm": "정가상테스트",
+  "corp_cls": "Y",
+  "jurir_no": "9900000000003",
+  "bizr_no": "9900000003",
+  "adres": "서울특별시 가상구 합성로 3",
+  "hm_url": "https://synthetic-gamma.example.invalid",
+  "ir_url": "",
+  "phn_no": "02-0000-0005",
+  "fax_no": "02-0000-0006",
+  "induty_code": "26211",
+  "est_dt": "20100301",
+  "acc_mt": "12"
+}
