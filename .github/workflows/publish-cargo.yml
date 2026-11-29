@@ -1,0 +1,54 @@
+name: Publish Cargo package and MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cargo-publication
+  cancel-in-progress: false
+
+jobs:
+  publish-cargo:
+    if: github.repository == 'kyu7002/korea-egroup-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install OpenSSL build prerequisites
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates
+      - name: Verify package identity and registry metadata
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, tomllib
+          from pathlib import Path
+          cargo = tomllib.loads(Path("Cargo.toml").read_text(encoding="utf-8"))["package"]
+          server = json.loads(Path("server.json").read_text(encoding="utf-8"))
+          package = server["packages"][0]
+          assert cargo["name"] == package["identifier"] == "korea-egroup-mcp"
+          assert cargo["version"] == package["version"] == server["version"]
+          assert package["registryType"] == "cargo"
+          assert server["name"] == "io.github.kyu7002/korea-egroup-mcp"
+          assert f"mcp-name: {server['name']}" in Path("README.md").read_text(encoding="utf-8")
+          PY
+      - name: Verify the distributable crate without credentials
+        run: cargo publish --locked --dry-run
+      - name: Ensure verified sources are unchanged
+        run: git diff --exit-code && test -z "$(git status --porcelain)"
+      - name: Publish verified package to crates.io
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+        run: cargo publish --locked --no-verify
+  publish-registry:
+    needs: publish-cargo
+    if: github.repository == 'kyu7002/korea-egroup-mcp' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    uses: ./.github/workflows/publish-registry.yml
