@@ -1,0 +1,52 @@
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mcp-registry-publication
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'kyu7002/korea-egroup-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the published Cargo package
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, urllib.request
+          with open("server.json", encoding="utf-8") as f:
+              server = json.load(f)
+          p = server["packages"][0]
+          assert p["registryType"] == "cargo"
+          url = f"https://crates.io/api/v1/crates/{p['identifier']}/{p['version']}"
+          request = urllib.request.Request(url, headers={"User-Agent": "korea-egroup-mcp-registry-publication/1"})
+          with urllib.request.urlopen(request, timeout=30) as response:
+              version = json.load(response)["version"]
+          assert version["num"] == p["version"] and not version["yanked"]
+          PY
+      - name: Install pinned official MCP publisher
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location \
+            https://github.com/modelcontextprotocol/registry/releases/download/v1.8.16/mcp-publisher_linux_amd64.tar.gz \
+            -o "$RUNNER_TEMP/mcp-publisher.tar.gz"
+          echo "6e2f799550cf843c6fd3350498d56cc49be3dc0af1e6237eb0e6435c7a9d5c05  $RUNNER_TEMP/mcp-publisher.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/mcp-publisher.tar.gz" -C "$RUNNER_TEMP" mcp-publisher
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - name: Validate registry metadata
+        run: mcp-publisher validate server.json
+      - name: Publish with GitHub OIDC
+        run: |
+          mcp-publisher login github-oidc
+          mcp-publisher publish server.json

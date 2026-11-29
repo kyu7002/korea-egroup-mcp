@@ -57,7 +57,7 @@ jobs:
           set -euo pipefail
           grep -q '#!\[forbid(unsafe_code)\]' src/lib.rs
           grep -q '#!\[forbid(unsafe_code)\]' src/main.rs
-          if git ls-files | grep -E '^(raw/|derived/|cache/|\.cache/|\.egroup-cache/|\.korea-egroup-cache/|logs/|\.agents/|\.env($|\.(?!example$)))|\.(db|db-shm|db-wal|sqlite|sqlite3|duckdb|log|pem|key|p12|pfx)$|manifest\.jsonl$'; then
+          if git ls-files | grep -E '^(raw/|derived/|cache/|\.cache/|\.egroup-cache/|\.korea-egroup-cache/|logs/|\.agents/|\.env($|\.))|\.(db|db-shm|db-wal|sqlite|sqlite3|duckdb|log|pem|key|p12|pfx)$|manifest\.jsonl$' | grep -vFx '.env.example'; then
             echo "Forbidden cache, database, log, secret, or metadata file tracked in Git"
             exit 1
           fi

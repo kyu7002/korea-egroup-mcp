@@ -1,0 +1,43 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.kyu7002/korea-egroup-mcp",
+  "title": "Korea Enterprise Group MCP",
+  "description": "Korean FTC enterprise group disclosures and OpenDART legal-ID joins; read-only Rust MCP.",
+  "repository": {
+    "url": "https://github.com/kyu7002/korea-egroup-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "websiteUrl": "https://github.com/kyu7002/korea-egroup-mcp",
+  "packages": [
+    {
+      "registryType": "cargo",
+      "registryBaseUrl": "https://crates.io",
+      "identifier": "korea-egroup-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "EGROUP_API_KEY",
+          "description": "Public Data Portal API key for KFTC enterprise group disclosures.",
+          "isRequired": true,
+          "isSecret": true
+        },
+        {
+          "name": "DART_API_KEY",
+          "description": "Optional OpenDART API key for live company lookups.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}

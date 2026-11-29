@@ -1,5 +1,7 @@
 # korea-egroup-mcp
 
+MCP Registry name: `mcp-name: io.github.kyu7002/korea-egroup-mcp`
+
 **Language / 언어**: [한국어 (README.md)](README.md) | **English**
 
 `MIT License` · `Rust 1.88+ (Edition 2024)` · `MCP 2025-11-25 & 2026-07-28` · `#![forbid(unsafe_code)]`

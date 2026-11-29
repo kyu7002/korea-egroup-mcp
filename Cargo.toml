@@ -6,6 +6,7 @@ rust-version = "1.88"
 license = "MIT"
 description = "Independent Rust CLI and read-only stdio MCP server for the Korea Fair Trade Commission (KFTC) Enterprise Group Portal OpenAPI (15 services, 16 operations) and DART corporate registration joins"
 readme = "README.md"
+repository = "https://github.com/kyu7002/korea-egroup-mcp"
 keywords = ["mcp", "kftc", "korea", "dart", "openapi"]
 categories = ["command-line-utilities", "api-bindings"]
 
