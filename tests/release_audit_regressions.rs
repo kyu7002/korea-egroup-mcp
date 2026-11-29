@@ -1128,3 +1128,281 @@ fn audit_server_json_keyless_launch_metadata_and_offline_stdio_smoke() {
     let (status, _, _) = client.finish();
     assert!(status.success());
 }
+
+fn find_python311() -> Option<String> {
+    for cand in ["python3", "python"] {
+        if let Ok(out) = Command::new(cand)
+            .args([
+                "-c",
+                "import sys, tomllib; assert sys.version_info >= (3, 11)",
+            ])
+            .output()
+            && out.status.success()
+        {
+            return Some(cand.to_string());
+        }
+    }
+    None
+}
+
+#[test]
+fn audit_release_workflow_pins_tag_guard_and_deterministic_packaging() {
+    let manifest_dir = Path::new(env!("CARGO_MANIFEST_DIR"));
+
+    // 1. Verify Cargo.toml preserves MSRV 1.88
+    let cargo_toml = std::fs::read_to_string(manifest_dir.join("Cargo.toml")).expect("Cargo.toml");
+    assert!(
+        cargo_toml.contains("rust-version = \"1.88\""),
+        "Cargo.toml MSRV 1.88 must remain unchanged"
+    );
+
+    // 2. Verify all external `uses:` in release/publication workflows are pinned to 40-hex commit SHAs
+    for wf_rel in [
+        ".github/workflows/release.yml",
+        ".github/workflows/publish-cargo.yml",
+        ".github/workflows/publish-registry.yml",
+    ] {
+        let wf_text =
+            std::fs::read_to_string(manifest_dir.join(wf_rel)).expect("read workflow file");
+        for line in wf_text.lines() {
+            let trimmed = line.trim_start();
+            let rest = trimmed
+                .strip_prefix("- uses:")
+                .or_else(|| trimmed.strip_prefix("uses:"));
+            if let Some(raw_val) = rest {
+                let target = raw_val
+                    .split('#')
+                    .next()
+                    .unwrap_or("")
+                    .trim()
+                    .trim_matches('"')
+                    .trim_matches('\'');
+                if target.starts_with("./") {
+                    continue;
+                }
+                let (_, rev) = target
+                    .split_once('@')
+                    .unwrap_or_else(|| panic!("missing @ref in {wf_rel}: {target}"));
+                assert!(
+                    rev.len() == 40 && rev.chars().all(|c| c.is_ascii_hexdigit()),
+                    "external Action in {wf_rel} must be pinned to 40-hex SHA, got {target}"
+                );
+            }
+        }
+    }
+
+    // 3. Verify release.yml preserves all 6 targets and guards GitHub Release publishing strictly to tag push
+    let release_yml = std::fs::read_to_string(manifest_dir.join(".github/workflows/release.yml"))
+        .expect("release.yml");
+    for expected_target in [
+        "x86_64-unknown-linux-gnu",
+        "aarch64-unknown-linux-gnu",
+        "x86_64-pc-windows-msvc",
+        "aarch64-pc-windows-msvc",
+        "aarch64-apple-darwin",
+        "x86_64-apple-darwin",
+    ] {
+        assert!(
+            release_yml.contains(expected_target),
+            "release.yml missing target {expected_target}"
+        );
+    }
+    assert!(
+        release_yml.contains(
+            "github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')"
+        ),
+        "release.yml must guard publishing strictly to tag push events"
+    );
+
+    // 4. Execute packaging regression checks across both .zip and .tar.gz against the real binary
+    let Some(py) = find_python311() else {
+        panic!("Python >= 3.11 required to run deterministic packaging regression test");
+    };
+    let script = manifest_dir.join(".github/scripts/package_release.py");
+    let bin_exe = Path::new(env!("CARGO_BIN_EXE_korea-egroup-mcp"));
+    let host_target = if cfg!(windows) {
+        "x86_64-pc-windows-msvc"
+    } else if cfg!(target_os = "macos") {
+        "aarch64-apple-darwin"
+    } else {
+        "x86_64-unknown-linux-gnu"
+    };
+
+    let tmp_a = TempDir::new().expect("tmp_a");
+    let tmp_b = TempDir::new().expect("tmp_b");
+    let fixed_commit = "27e98ca2c90185c171f65ca4d4f652242ab2d400";
+    let fixed_epoch = "1795972115";
+
+    for (ext, other_target) in [
+        ("zip", host_target),
+        (
+            "tar.gz",
+            if cfg!(windows) {
+                "x86_64-pc-windows-msvc"
+            } else {
+                host_target
+            },
+        ),
+    ] {
+        let dist_1 = tmp_a.path().join(format!("dist_{ext}"));
+        let dist_2 = tmp_b.path().join(format!("dist_{ext}"));
+
+        for dist in [&dist_1, &dist_2] {
+            let out = Command::new(&py)
+                .arg(&script)
+                .args([
+                    "package",
+                    "--repo-root",
+                    manifest_dir.to_str().unwrap(),
+                    "--target",
+                    other_target,
+                    "--archive-ext",
+                    ext,
+                    "--ref-name",
+                    &format!("v{}", env!("CARGO_PKG_VERSION")),
+                    "--ref-type",
+                    "tag",
+                    "--bin-path",
+                    bin_exe.to_str().unwrap(),
+                    "--dist-dir",
+                    dist.to_str().unwrap(),
+                    "--source-commit",
+                    fixed_commit,
+                    "--source-date-epoch",
+                    fixed_epoch,
+                ])
+                .output()
+                .expect("run package_release.py");
+            assert!(
+                out.status.success(),
+                "package_release.py ({ext}) failed:\nstdout: {}\nstderr: {}",
+                String::from_utf8_lossy(&out.stdout),
+                String::from_utf8_lossy(&out.stderr)
+            );
+        }
+
+        let archive_name = format!(
+            "korea-egroup-mcp-v{}-{other_target}.{ext}",
+            env!("CARGO_PKG_VERSION")
+        );
+        let bytes_1 = std::fs::read(dist_1.join(&archive_name)).expect("archive 1");
+        let bytes_2 = std::fs::read(dist_2.join(&archive_name)).expect("archive 2");
+        assert_eq!(
+            bytes_1, bytes_2,
+            "independent archive builds for {ext} must be byte-for-byte identical"
+        );
+
+        // Consolidate check
+        let con_out = Command::new(&py)
+            .arg(&script)
+            .args([
+                "consolidate",
+                "--artifacts-dir",
+                dist_1.to_str().unwrap(),
+                "--expect-count",
+                "1",
+            ])
+            .output()
+            .expect("consolidate");
+        assert!(
+            con_out.status.success(),
+            "consolidate failed: {}",
+            String::from_utf8_lossy(&con_out.stderr)
+        );
+        assert!(dist_1.join("SHA256SUMS.txt").is_file());
+        assert!(dist_1.join("BUILD_INPUTS.json").is_file());
+    }
+
+    // 5. Negative check: mismatched tag ref must fail pre-flight
+    let bad_tag_dist = tmp_a.path().join("bad_tag");
+    let bad_tag = Command::new(&py)
+        .arg(&script)
+        .args([
+            "package",
+            "--repo-root",
+            manifest_dir.to_str().unwrap(),
+            "--target",
+            host_target,
+            "--archive-ext",
+            "zip",
+            "--ref-name",
+            "v9.9.9",
+            "--ref-type",
+            "tag",
+            "--bin-path",
+            bin_exe.to_str().unwrap(),
+            "--dist-dir",
+            bad_tag_dist.to_str().unwrap(),
+            "--source-commit",
+            fixed_commit,
+            "--source-date-epoch",
+            fixed_epoch,
+        ])
+        .output()
+        .expect("run bad tag check");
+    assert!(
+        !bad_tag.status.success(),
+        "mismatched tag ref must be rejected"
+    );
+
+    // 6. Negative check: broken relative link in README.md must fail post-extraction link validation
+    let broken_repo = tmp_b.path().join("broken_repo");
+    std::fs::create_dir_all(broken_repo.join("docs")).expect("broken_repo docs");
+    std::fs::copy(
+        manifest_dir.join("Cargo.toml"),
+        broken_repo.join("Cargo.toml"),
+    )
+    .unwrap();
+    for rel in [
+        "CHANGELOG.md",
+        "CONTRIBUTING.md",
+        "LICENSE",
+        "README.en.md",
+        "README.md",
+        "SECURITY.md",
+        "THIRD_PARTY_NOTICES.md",
+        "deny.toml",
+        "docs/COMPATIBILITY.md",
+        "docs/ENCODING.md",
+        "docs/INSTALL.en.md",
+        "docs/INSTALL.md",
+        "docs/OFFICIAL_API_TERMS.md",
+        "docs/WRITING_GUIDE.md",
+    ] {
+        std::fs::copy(manifest_dir.join(rel), broken_repo.join(rel)).unwrap();
+    }
+    let mut readme = std::fs::read_to_string(broken_repo.join("README.md")).unwrap();
+    readme.push_str("\n[깨진 링크](docs/DOES_NOT_EXIST.md)\n");
+    std::fs::write(broken_repo.join("README.md"), readme).unwrap();
+
+    let broken_dist = tmp_b.path().join("broken_dist");
+    let broken_out = Command::new(&py)
+        .arg(&script)
+        .args([
+            "package",
+            "--repo-root",
+            broken_repo.to_str().unwrap(),
+            "--target",
+            host_target,
+            "--archive-ext",
+            "zip",
+            "--ref-name",
+            "main",
+            "--ref-type",
+            "branch",
+            "--bin-path",
+            bin_exe.to_str().unwrap(),
+            "--dist-dir",
+            broken_dist.to_str().unwrap(),
+            "--source-commit",
+            fixed_commit,
+            "--source-date-epoch",
+            fixed_epoch,
+        ])
+        .output()
+        .expect("run broken link check");
+    assert!(
+        !broken_out.status.success(),
+        "broken archive-relative link must fail validation"
+    );
+}

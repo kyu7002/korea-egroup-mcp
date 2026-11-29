@@ -17,7 +17,7 @@ From the [v0.1.0 release](https://github.com/kyu7002/korea-egroup-mcp/releases/t
 | Linux (GNU) | x64 | [`x86_64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-unknown-linux-gnu.tar.gz) |
 | Linux (GNU) | ARM64 | [`aarch64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-unknown-linux-gnu.tar.gz) |
 
-Linux binaries target GNU/glibc and need the system OpenSSL 3 shared libraries and CA certificates. For `libssl.so.3` or `GLIBC_*` errors, check your system libraries. If the release binary cannot run in that environment, see the [source build](#build-from-source) prerequisites.
+Linux binaries target GNU/glibc. The published `v0.1.0` Linux (x64 and ARM64) binaries reference `GLIBC_2.34` and `OPENSSL_3.0.0` (`libssl.so.3` and `libcrypto.so.3`), and live HTTPS calls require system CA certificates (`ca-certificates`). The x64 release binary was verified in clean minimal environments on AlmaLinux 9 (`glibc 2.34`), Ubuntu 22.04+ (`glibc 2.35+`), and Debian 12+ (`glibc 2.36+` with `libssl3` installed), and does not run on Ubuntu 20.04 (`glibc 2.31`); see [compatibility](COMPATIBILITY.md). For `libssl.so.3` or `GLIBC_*` errors, check your system libraries or see the [source build](#build-from-source) prerequisites.
 
 Run the following commands in the download directory. They extract the archive once the checksum matches. Substitute your actual archive name for a different architecture. On Windows, also update the directory name on the last line.
 

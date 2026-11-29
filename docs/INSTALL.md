@@ -17,7 +17,7 @@
 | Linux (GNU) | x64 | [`x86_64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-unknown-linux-gnu.tar.gz) |
 | Linux (GNU) | ARM64 | [`aarch64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-unknown-linux-gnu.tar.gz) |
 
-Linux 파일은 GNU/glibc 환경용이며 시스템의 OpenSSL 3 공유 라이브러리와 CA 인증서가 필요합니다. `libssl.so.3` 또는 `GLIBC_*` 오류가 나면 시스템 라이브러리 버전을 확인하세요. 해당 환경에서 실행할 수 없다면 [소스 빌드](#소스-빌드) 요구 사항을 확인하세요.
+Linux 파일은 GNU/glibc 환경용입니다. 공개된 `v0.1.0` Linux(x64·ARM64) 바이너리는 `GLIBC_2.34`와 `OPENSSL_3.0.0`(`libssl.so.3`·`libcrypto.so.3`) 심볼을 참조하며, 실시간 HTTPS 조회에는 시스템 CA 인증서(`ca-certificates`)가 필요합니다. x64 배포 바이너리는 격리된 최소 환경에서 AlmaLinux 9(`glibc 2.34`), Ubuntu 22.04+(`glibc 2.35+`), `libssl3`를 설치한 Debian 12+(`glibc 2.36+`) 실행을 확인했고 Ubuntu 20.04(`glibc 2.31`)에서는 동작하지 않습니다([호환성 문서](COMPATIBILITY.md)). `libssl.so.3` 또는 `GLIBC_*` 오류가 나면 시스템 라이브러리 버전을 확인하거나 [소스 빌드](#소스-빌드) 요구 사항을 확인하세요.
 
 파일을 내려받은 폴더에서 아래 명령을 실행하세요. 체크섬이 맞으면 압축을 풉니다. 다른 아키텍처라면 표의 실제 파일명으로 바꾸세요. Windows 예시는 마지막 줄의 폴더명도 바꿉니다.
 
