@@ -49,7 +49,9 @@ jobs:
       - name: Check licenses, sources & RustSec advisories (cargo-deny)
         uses: EmbarkStudios/cargo-deny-action@v2
         with:
-          arguments: --all-features --locked check licenses sources advisories
+          arguments: --all-features --locked
+          command: check
+          command-arguments: licenses sources advisories
 
       - name: Repository hygiene & safety invariants check
         shell: bash
