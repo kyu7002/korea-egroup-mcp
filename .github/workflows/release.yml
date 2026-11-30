@@ -11,6 +11,7 @@ permissions:
 
 env:
   CARGO_TERM_COLOR: always
+  RELEASE_RUST_TOOLCHAIN: "1.99.1"
 
 jobs:
   build-artifacts:
@@ -40,11 +41,14 @@ jobs:
             archive_ext: tar.gz
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Install stable Rust toolchain (${{ matrix.target }})
-        uses: dtolnay/rust-toolchain@stable
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
+          persist-credentials: false
+
+      - name: Install pinned Rust toolchain (${{ matrix.target }})
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master
+        with:
+          toolchain: ${{ env.RELEASE_RUST_TOOLCHAIN }}
           targets: ${{ matrix.target }}
 
       - name: Install Linux OpenSSL build prerequisites
@@ -52,143 +56,100 @@ jobs:
         run: pkg-config --exists openssl || (sudo apt-get update && sudo apt-get install -y --no-install-recommends pkg-config libssl-dev ca-certificates)
 
       - name: Cache Cargo dependencies
-        uses: Swatinem/rust-cache@v2
+        uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          key: ${{ matrix.target }}
+          key: ${{ matrix.target }}-rust-${{ env.RELEASE_RUST_TOOLCHAIN }}
 
       - name: Build locked release binary
+        if: runner.os != 'Windows'
         run: cargo build --release --locked --target ${{ matrix.target }}
 
+      - name: Build locked Windows binary with reproducible PE metadata
+        if: runner.os == 'Windows'
+        run: cargo rustc --release --locked --target ${{ matrix.target }} --bin korea-egroup-mcp -- -C link-arg=/Brepro
+
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
-      - name: Verify native binary & package archive with SHA-256 checksum
-        shell: python
+      - name: Package deterministic archive, validate extracted docs & binary, and record build inputs
         env:
-          TARGET: ${{ matrix.target }}
-          ARCHIVE_EXT: ${{ matrix.archive_ext }}
           REF_NAME: ${{ github.ref_name }}
-        run: |
-          import hashlib
-          import json
-          import os
-          import shutil
-          import subprocess
-          import sys
-          import tarfile
-          import tomllib
-          import zipfile
-
-          with open("Cargo.toml", "rb") as f:
-              cargo_meta = tomllib.load(f)
-          pkg_version = cargo_meta["package"]["version"]
-          tag_version = os.environ["REF_NAME"]
-          if tag_version.startswith("v"):
-              assert tag_version == f"v{pkg_version}", (
-                  f"Git tag {tag_version} does not match Cargo.toml version v{pkg_version}"
-              )
-              version_label = tag_version
-          else:
-              version_label = f"v{pkg_version}"
-
-          target = os.environ["TARGET"]
-          ext = os.environ["ARCHIVE_EXT"]
-          exe_name = "korea-egroup-mcp.exe" if sys.platform == "win32" else "korea-egroup-mcp"
-          bin_path = os.path.join("target", target, "release", exe_name)
-          assert os.path.isfile(bin_path), f"missing built binary: {bin_path}"
-
-          # Smoke-check the compiled native binary before packaging
-          ver_out = subprocess.run([bin_path, "--version"], capture_output=True, check=True)
-          assert f"korea-egroup-mcp {pkg_version}".encode("utf-8") in ver_out.stdout
-
-          ops_out = subprocess.run(
-              [bin_path, "operations", "--format", "json"],
-              capture_output=True,
-              check=True,
-          )
-          assert json.loads(ops_out.stdout.decode("utf-8"))["count"] == 16
-
-          stem = f"korea-egroup-mcp-{version_label}-{target}"
-          dist_dir = "dist"
-          stage_dir = os.path.join(dist_dir, stem)
-          os.makedirs(stage_dir, exist_ok=True)
-
-          bundled_files = [
-              (bin_path, exe_name),
-              ("LICENSE", "LICENSE"),
-              ("THIRD_PARTY_NOTICES.md", "THIRD_PARTY_NOTICES.md"),
-              ("README.md", "README.md"),
-              ("README.en.md", "README.en.md"),
-          ]
-          for src, dst_name in bundled_files:
-              dst = os.path.join(stage_dir, dst_name)
-              shutil.copy2(src, dst)
-              if dst_name == "korea-egroup-mcp":
-                  os.chmod(dst, 0o755)
-
-          archive_name = f"{stem}.{ext}"
-          archive_path = os.path.join(dist_dir, archive_name)
-          if ext == "tar.gz":
-              with tarfile.open(archive_path, "w:gz") as tf:
-                  tf.add(stage_dir, arcname=stem)
-          elif ext == "zip":
-              with zipfile.ZipFile(archive_path, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-                  for _, dst_name in bundled_files:
-                      zf.write(os.path.join(stage_dir, dst_name), arcname=f"{stem}/{dst_name}")
-          else:
-              raise ValueError(f"unsupported archive extension: {ext}")
-
-          shutil.rmtree(stage_dir)
-
-          digest = hashlib.sha256(open(archive_path, "rb").read()).hexdigest()
-          sha_file = f"{archive_path}.sha256"
-          with open(sha_file, "w", encoding="utf-8", newline="\n") as sf:
-              sf.write(f"{digest}  {archive_name}\n")
-          print(f"Packaged {archive_name} (sha256={digest})")
+          REF_TYPE: ${{ github.ref_type }}
+        run: python .github/scripts/package_release.py package --target ${{ matrix.target }} --archive-ext ${{ matrix.archive_ext }}
 
       - name: Upload release artifact (${{ matrix.target }})
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-${{ matrix.target }}
           path: |
             dist/korea-egroup-mcp-*
+            dist/build-inputs-*.json
           if-no-files-found: error
 
-  publish-release:
-    name: Assemble SHA256SUMS & Publish Release
+  assemble-release-bundle:
+    name: Assemble SHA256SUMS & Build Inputs
     needs: build-artifacts
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+
       - name: Download all target artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           path: artifacts
           pattern: release-*
           merge-multiple: true
 
-      - name: Generate unified SHA256SUMS.txt & verify digests
+      - name: Generate unified SHA256SUMS.txt, verify digests & consolidate build inputs
         shell: bash
         run: |
           set -euo pipefail
-          cd artifacts
-          cat *.sha256 | LC_ALL=C sort -k2 > SHA256SUMS.txt
-          sha256sum -c SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          python3 .github/scripts/package_release.py consolidate --artifacts-dir artifacts --expect-count 6
+          (cd artifacts && sha256sum -c SHA256SUMS.txt)
 
       - name: Upload consolidated release bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: release-bundle-sha256
           path: artifacts/*
           if-no-files-found: error
 
+  publish-release:
+    name: Publish GitHub Release (tag pushes only)
+    needs: assemble-release-bundle
+    if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download consolidated release bundle
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release-bundle-sha256
+          path: artifacts
+
+      - name: Re-verify SHA256SUMS.txt before publishing
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd artifacts
+          sha256sum -c SHA256SUMS.txt
+
       - name: Publish GitHub Release (tag pushes only)
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
+        if: github.event_name == 'push' && github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           files: |
             artifacts/*.tar.gz

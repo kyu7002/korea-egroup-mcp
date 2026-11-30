@@ -1,7 +1,10 @@
-# Rust build artifacts (keep Cargo.lock committed for reproducible --locked builds)
+# Rust & release build artifacts (keep Cargo.lock committed for reproducible --locked builds)
 /target/
+/dist/
 **/*.rs.bk
 *.pdb
+__pycache__/
+*.py[cod]
 
 # Environment & credentials (never commit API keys)
 .env*

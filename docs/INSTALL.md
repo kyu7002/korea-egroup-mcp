@@ -17,7 +17,7 @@
 | Linux (GNU) | x64 | [`x86_64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-unknown-linux-gnu.tar.gz) |
 | Linux (GNU) | ARM64 | [`aarch64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-unknown-linux-gnu.tar.gz) |
 
-Linux 파일은 GNU/glibc 환경용이며 시스템의 OpenSSL 3 공유 라이브러리와 CA 인증서가 필요합니다. `libssl.so.3` 또는 `GLIBC_*` 오류가 나면 시스템 라이브러리 버전을 확인하세요. 해당 환경에서 실행할 수 없다면 [소스 빌드](#소스-빌드) 요구 사항을 확인하세요.
+Linux 파일은 GNU/glibc 환경용입니다. 공개된 `v0.1.0` Linux(x64·ARM64) 바이너리는 `GLIBC_2.34`와 `OPENSSL_3.0.0`(`libssl.so.3`·`libcrypto.so.3`) 심볼을 참조하며, 실시간 HTTPS 조회에는 시스템 CA 인증서(`ca-certificates`)가 필요합니다. x64 배포 바이너리는 격리된 최소 환경에서 AlmaLinux 9(`glibc 2.34`), Ubuntu 22.04+(`glibc 2.35+`), `libssl3`를 설치한 Debian 12+(`glibc 2.36+`) 실행을 확인했고 Ubuntu 20.04(`glibc 2.31`)에서는 동작하지 않습니다([호환성 문서](COMPATIBILITY.md)). `libssl.so.3` 또는 `GLIBC_*` 오류가 나면 시스템 라이브러리 버전을 확인하거나 [소스 빌드](#소스-빌드) 요구 사항을 확인하세요.
 
 파일을 내려받은 폴더에서 아래 명령을 실행하세요. 체크섬이 맞으면 압축을 풉니다. 다른 아키텍처라면 표의 실제 파일명으로 바꾸세요. Windows 예시는 마지막 줄의 폴더명도 바꿉니다.
 
@@ -175,4 +175,4 @@ claude mcp list
 
 ## 공식 MCP Registry
 
-[`io.github.kyu7002/korea-egroup-mcp` 버전 `0.1.0` 등록 정보](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)에는 Cargo 패키지 이름과 stdio 실행 인자 `mcp`가 들어 있습니다. 이 항목은 서버를 찾기 위한 메타데이터입니다. 사용하는 클라이언트의 설치 기능에 따라 위의 직접 설치와 설정이 필요할 수 있습니다. 등록 정보는 공정위 키를 필수로 표시하지만 서버의 오프라인 기능에는 필요하지 않습니다.
+[`io.github.kyu7002/korea-egroup-mcp` 버전 `0.1.0` 등록 정보](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)에는 Cargo 패키지 이름과 stdio 실행 인자 `mcp`가 들어 있습니다. 이 항목은 서버를 찾기 위한 메타데이터입니다. 사용하는 클라이언트의 설치 기능에 따라 위의 직접 설치와 설정이 필요할 수 있습니다. 현재 공개된 `0.1.0` 등록 정보는 `EGROUP_API_KEY`를 필수로 표시하지만, 서버 실행과 오프라인 기능에는 키가 필요하지 않습니다. 저장소의 후보 매니페스트(`server.json`)는 다음 Registry 게시를 대비해 시작 시 `EGROUP_API_KEY`와 `DART_API_KEY`를 모두 비밀 선택 항목으로 두고, 실시간 `egroup_get_public_ym`·`egroup_query` 호출에 `EGROUP_API_KEY`가 필요하다고 기록합니다.

@@ -27,8 +27,8 @@
       "environmentVariables": [
         {
           "name": "EGROUP_API_KEY",
-          "description": "Public Data Portal API key for KFTC enterprise group disclosures.",
-          "isRequired": true,
+          "description": "Optional at launch; Public Data Portal KFTC API key required for live egroup_get_public_ym and egroup_query.",
+          "isRequired": false,
           "isSecret": true
         },
         {

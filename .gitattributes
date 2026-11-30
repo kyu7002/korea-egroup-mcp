@@ -3,6 +3,7 @@
 
 # Source, configuration, and documentation files (UTF-8 / LF)
 *.rs text eol=lf
+*.py text eol=lf
 *.toml text eol=lf
 *.lock text eol=lf
 *.md text eol=lf
