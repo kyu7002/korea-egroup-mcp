@@ -48,3 +48,22 @@ cargo deny --all-features --locked check licenses sources advisories
 ```
 
 Verify `git status --short --untracked-files=all` contains no caches, databases, logs, `.env*` files (other than `.env.example`), or real API outputs.
+
+## Publishing a Cargo Release
+
+Run **Publish Cargo package and MCP Registry** from the Actions tab. Choose the mode in the run form:
+
+- `validate` checks package identity and runs `cargo publish --locked --dry-run` on the selected branch.
+- `verify-oidc` runs on `main` and checks that crates.io issues the workflow a short-lived token.
+- `publish` runs on `main` and uploads a new Cargo version, then registers it with the MCP Registry.
+
+The `crates-io` environment allows `main` and requires a reviewer configured in its GitHub deployment
+protection rules to approve the OIDC job. The trusted publisher on crates.io must match the GitHub
+owner `kyu7002`, repository `korea-egroup-mcp`, workflow filename `publish-cargo.yml`, and environment
+`crates-io`.
+
+If authentication fails, confirm those four fields and the deployment approval, then rerun `verify-oidc`.
+If crates.io already lists the intended new version and Registry publishing failed, confirm that the
+published crate is the expected version and run **Publish to MCP Registry** from `main`.
+After the first successful OIDC publication, revoke the old crates.io token and remove the legacy
+GitHub Actions `CARGO_REGISTRY_TOKEN` secret.
