@@ -61,7 +61,12 @@ jobs:
           key: ${{ matrix.target }}-rust-${{ env.RELEASE_RUST_TOOLCHAIN }}
 
       - name: Build locked release binary
+        if: runner.os != 'Windows'
         run: cargo build --release --locked --target ${{ matrix.target }}
+
+      - name: Build locked Windows binary with reproducible PE metadata
+        if: runner.os == 'Windows'
+        run: cargo rustc --release --locked --target ${{ matrix.target }} --bin korea-egroup-mcp -- -C link-arg=/Brepro
 
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
