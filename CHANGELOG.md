@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-11-30
+
+### Changed
+- crates.io publication uses GitHub OIDC and short-lived credentials through Trusted Publishing. The MCP Registry job runs after the crate upload succeeds.
+- Release archives include the installation and reference docs. The build checks their links and runs the extracted executable on all six targets.
+- Release workflows pin external actions and the Rust toolchain, record build inputs, and normalize archive metadata. Windows release builds use deterministic PE link metadata.
+
+### Fixed
+- The MCP Registry manifest makes `EGROUP_API_KEY` optional at startup. Live KFTC queries continue to require a key.
+
 ## [0.1.0] - 2026-11-30
 
 ### Added

@@ -6,16 +6,16 @@ Use a [GitHub release binary](#github-release-binaries) to install without a com
 
 ## GitHub release binaries
 
-From the [v0.1.0 release](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.0), download the archive for your OS and CPU architecture and [`SHA256SUMS.txt`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/SHA256SUMS.txt) into the same directory.
+From the [v0.1.1 release](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.1), download the archive for your OS and CPU architecture and [`SHA256SUMS.txt`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/SHA256SUMS.txt) into the same directory.
 
 | OS | Architecture | Direct download |
 | --- | --- | --- |
-| Windows | x64 | [`x86_64-pc-windows-msvc.zip`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-pc-windows-msvc.zip) |
-| Windows | ARM64 | [`aarch64-pc-windows-msvc.zip`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-pc-windows-msvc.zip) |
-| macOS | Apple Silicon | [`aarch64-apple-darwin.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-apple-darwin.tar.gz) |
-| macOS | Intel | [`x86_64-apple-darwin.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-apple-darwin.tar.gz) |
-| Linux (GNU) | x64 | [`x86_64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-x86_64-unknown-linux-gnu.tar.gz) |
-| Linux (GNU) | ARM64 | [`aarch64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.0/korea-egroup-mcp-v0.1.0-aarch64-unknown-linux-gnu.tar.gz) |
+| Windows | x64 | [`x86_64-pc-windows-msvc.zip`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-x86_64-pc-windows-msvc.zip) |
+| Windows | ARM64 | [`aarch64-pc-windows-msvc.zip`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-aarch64-pc-windows-msvc.zip) |
+| macOS | Apple Silicon | [`aarch64-apple-darwin.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-aarch64-apple-darwin.tar.gz) |
+| macOS | Intel | [`x86_64-apple-darwin.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-x86_64-apple-darwin.tar.gz) |
+| Linux (GNU) | x64 | [`x86_64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-x86_64-unknown-linux-gnu.tar.gz) |
+| Linux (GNU) | ARM64 | [`aarch64-unknown-linux-gnu.tar.gz`](https://github.com/kyu7002/korea-egroup-mcp/releases/download/v0.1.1/korea-egroup-mcp-v0.1.1-aarch64-unknown-linux-gnu.tar.gz) |
 
 Linux binaries target GNU/glibc. The published `v0.1.0` Linux (x64 and ARM64) binaries reference `GLIBC_2.34` and `OPENSSL_3.0.0` (`libssl.so.3` and `libcrypto.so.3`), and live HTTPS calls require system CA certificates (`ca-certificates`). The x64 release binary was verified in clean minimal environments on AlmaLinux 9 (`glibc 2.34`), Ubuntu 22.04+ (`glibc 2.35+`), and Debian 12+ (`glibc 2.36+` with `libssl3` installed), and does not run on Ubuntu 20.04 (`glibc 2.31`); see [compatibility](COMPATIBILITY.md). For `libssl.so.3` or `GLIBC_*` errors, check your system libraries or see the [source build](#build-from-source) prerequisites.
 
@@ -24,19 +24,19 @@ Run the following commands in the download directory. They extract the archive o
 ### Windows PowerShell
 
 ```powershell
-$archive = 'korea-egroup-mcp-v0.1.0-x86_64-pc-windows-msvc.zip'
+$archive = 'korea-egroup-mcp-v0.1.1-x86_64-pc-windows-msvc.zip'
 $entries = @(Get-Content -LiteralPath SHA256SUMS.txt | Where-Object { ($_ -split '\s+', 2)[1] -ceq $archive })
 if ($entries.Count -ne 1) { throw 'Missing or duplicate checksum entry' }
 $expected = ($entries[0] -split '\s+', 2)[0]
 if ((Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -ine $expected) { throw 'SHA-256 mismatch' }
 Expand-Archive -LiteralPath $archive -DestinationPath .
-& '.\korea-egroup-mcp-v0.1.0-x86_64-pc-windows-msvc\korea-egroup-mcp.exe' --version
+& '.\korea-egroup-mcp-v0.1.1-x86_64-pc-windows-msvc\korea-egroup-mcp.exe' --version
 ```
 
 ### macOS
 
 ```bash
-archive=korea-egroup-mcp-v0.1.0-aarch64-apple-darwin.tar.gz
+archive=korea-egroup-mcp-v0.1.1-aarch64-apple-darwin.tar.gz
 awk -v name="$archive" '$2 == name { print; n++ } END { if (n != 1) exit 1 }' SHA256SUMS.txt > "$archive.check" &&
   shasum -a 256 -c "$archive.check" &&
   tar -xzf "$archive" &&
@@ -46,7 +46,7 @@ awk -v name="$archive" '$2 == name { print; n++ } END { if (n != 1) exit 1 }' SH
 ### Linux
 
 ```bash
-archive=korea-egroup-mcp-v0.1.0-x86_64-unknown-linux-gnu.tar.gz
+archive=korea-egroup-mcp-v0.1.1-x86_64-unknown-linux-gnu.tar.gz
 awk -v name="$archive" '$2 == name { print; n++ } END { if (n != 1) exit 1 }' SHA256SUMS.txt > "$archive.check" &&
   sha256sum -c "$archive.check" &&
   tar -xzf "$archive" &&
@@ -57,7 +57,7 @@ Place the extracted executable in a directory on your PATH or run it by absolute
 
 ## Install with Cargo
 
-Build and install version 0.1.0 from crates.io. See [the version metadata](https://crates.io/api/v1/crates/korea-egroup-mcp/0.1.0). You need Rust 1.88 or later (edition 2024) and your platform's linker and build tools. Use the MSVC toolchain on Windows or Xcode Command Line Tools on macOS. On Linux, install a C toolchain, OpenSSL development headers, and `pkg-config`.
+Build and install version 0.1.1 from crates.io. See [the version metadata](https://crates.io/api/v1/crates/korea-egroup-mcp/0.1.1). You need Rust 1.88 or later (edition 2024) and your platform's linker and build tools. Use the MSVC toolchain on Windows or Xcode Command Line Tools on macOS. On Linux, install a C toolchain, OpenSSL development headers, and `pkg-config`.
 
 ```bash
 # Debian / Ubuntu
@@ -68,14 +68,14 @@ sudo dnf install pkgconf-pkg-config openssl-devel ca-certificates
 ```
 
 ```bash
-cargo install korea-egroup-mcp --version 0.1.0 --locked
+cargo install korea-egroup-mcp --version 0.1.1 --locked
 ```
 
 Check that Cargo's `bin` directory (by default `~/.cargo/bin`) is on your PATH.
 
 ## Build from source
 
-Run these commands in the public repository's `v0.1.0` source directory. The first builds an executable under `target/release/`. The second installs it into Cargo's `bin` directory. Build prerequisites are the same as for the Cargo install.
+Run these commands in the public repository's `v0.1.1` source directory. The first builds an executable under `target/release/`. The second installs it into Cargo's `bin` directory. Build prerequisites are the same as for the Cargo install.
 
 ```bash
 cargo build --release --locked
@@ -175,4 +175,4 @@ To use the project's `.mcp.json`, you can reference the process environment as s
 
 ## Official MCP Registry
 
-The [`io.github.kyu7002/korea-egroup-mcp` version `0.1.0` entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0) describes the Cargo package and its stdio launch argument, `mcp`. The entry provides discovery metadata. Depending on the client, you may still need to install and configure the server as shown above. The published `0.1.0` Registry entry still marks `EGROUP_API_KEY` as required, although launching the server and using its offline features require no keys. The repository's candidate manifest (`server.json`) marks both `EGROUP_API_KEY` and `DART_API_KEY` as optional secrets at launch for the next Registry publication and records that `EGROUP_API_KEY` is required for live `egroup_get_public_ym` and `egroup_query` calls.
+The [`io.github.kyu7002/korea-egroup-mcp` version `0.1.1` entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.1) describes the Cargo package and its stdio launch argument, `mcp`. `EGROUP_API_KEY` and `DART_API_KEY` are optional at launch. Live `egroup_get_public_ym` and `egroup_query` calls require the KFTC API key, and live OpenDART lookups require the OpenDART key.

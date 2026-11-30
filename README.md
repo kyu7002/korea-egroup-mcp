@@ -8,7 +8,7 @@
 
 공정거래위원회 기업집단포털의 공개 API를 조회하는 Rust CLI 겸 로컬 MCP 서버입니다. 공정위 API 15개 서비스의 오퍼레이션 16개를 조회하고, 공정위 자료와 금융감독원 OpenDART 기업개황을 법인등록번호로 조인합니다. 공식 API 명세를 바탕으로 독립 구현했으며 공정위·공공데이터포털·금융감독원의 공식 소프트웨어나 제휴 제품이 아닙니다.
 
-공식 MCP Registry 식별자는 [`mcp-name: io.github.kyu7002/korea-egroup-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)입니다.
+공식 MCP Registry 식별자는 [`mcp-name: io.github.kyu7002/korea-egroup-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.1)입니다.
 
 [빠른 시작](#빠른-시작) · [MCP 도구](#mcp-도구) · [CLI 예제](#cli-예제) · [문제 해결](#문제-해결)
 
@@ -17,12 +17,12 @@
 Cargo가 있다면 설치 후 키 없이 오퍼레이션 목록을 확인하세요.
 
 ```bash
-cargo install korea-egroup-mcp --version 0.1.0 --locked
+cargo install korea-egroup-mcp --version 0.1.1 --locked
 korea-egroup-mcp --version
 korea-egroup-mcp operations --format json
 ```
 
-[설치 안내](docs/INSTALL.md)에서 Windows·macOS·Linux용 바이너리 다운로드, SHA-256 확인, 소스 빌드, API 키 설정, Antigravity·Codex·Claude Code 연결 방법을 확인할 수 있습니다. [v0.1.0 릴리스](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.0)에는 OS별 x64·ARM64 파일이 있습니다. 공정위 실시간 조회에는 데이터셋별 활용 승인을 받은 공공데이터포털 키가 필요합니다. OpenDART 실시간 조회에는 별도 키가 필요합니다.
+[설치 안내](docs/INSTALL.md)에서 Windows·macOS·Linux용 바이너리 다운로드, SHA-256 확인, 소스 빌드, API 키 설정, Antigravity·Codex·Claude Code 연결 방법을 확인할 수 있습니다. [v0.1.1 릴리스](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.1)에는 OS별 x64·ARM64 파일이 있습니다. 공정위 실시간 조회에는 데이터셋별 활용 승인을 받은 공공데이터포털 키가 필요합니다. OpenDART 실시간 조회에는 별도 키가 필요합니다.
 
 ## MCP 도구
 

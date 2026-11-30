@@ -8,7 +8,7 @@
 
 A Rust CLI and local MCP server for public enterprise group disclosures from the Korea Fair Trade Commission (KFTC). It queries 16 operations across 15 KFTC services and joins KFTC records with Financial Supervisory Service OpenDART company profiles by corporate registration number. This independent implementation uses official API specifications. It has no affiliation with the KFTC, the Public Data Portal, or the Financial Supervisory Service.
 
-Official MCP Registry identifier [`mcp-name: io.github.kyu7002/korea-egroup-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.0)
+Official MCP Registry identifier [`mcp-name: io.github.kyu7002/korea-egroup-mcp`](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.kyu7002%2Fkorea-egroup-mcp/versions/0.1.1)
 
 [Quick start](#quick-start) · [MCP tools](#mcp-tools) · [CLI examples](#cli-examples) · [Troubleshooting](#troubleshooting)
 
@@ -17,12 +17,12 @@ Official MCP Registry identifier [`mcp-name: io.github.kyu7002/korea-egroup-mcp`
 With Cargo installed, install the CLI and list its operations without an API key.
 
 ```bash
-cargo install korea-egroup-mcp --version 0.1.0 --locked
+cargo install korea-egroup-mcp --version 0.1.1 --locked
 korea-egroup-mcp --version
 korea-egroup-mcp operations --format json
 ```
 
-The [installation guide](docs/INSTALL.en.md) covers downloads for Windows, macOS, and Linux, SHA-256 checks, source builds, API keys, and setup for Antigravity, Codex, and Claude Code. The [v0.1.0 release](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.0) contains x64 and ARM64 archives for all three operating systems. Live KFTC calls require a Public Data Portal key and approval for the requested dataset. Live OpenDART calls require a separate key.
+The [installation guide](docs/INSTALL.en.md) covers downloads for Windows, macOS, and Linux, SHA-256 checks, source builds, API keys, and setup for Antigravity, Codex, and Claude Code. The [v0.1.1 release](https://github.com/kyu7002/korea-egroup-mcp/releases/tag/v0.1.1) contains x64 and ARM64 archives for all three operating systems. Live KFTC calls require a Public Data Portal key and approval for the requested dataset. Live OpenDART calls require a separate key.
 
 ## MCP tools
 
